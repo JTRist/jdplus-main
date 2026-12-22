@@ -70,6 +70,45 @@ Daily builds are also available at https://github.com/nbbrd/jdemetra-app-snapsho
 
 Examples of how to use the libraries can be found at https://github.com/jdemetra/jdplus-examples/.
 
+### Desktop with the X12+ cross-validation plugin
+
+The optional `x12plus-cross-validation` profile bundles the locally built
+Incubator X12+ plugin and its AdvancedSA dependency in the desktop application.
+The standard Main build remains unchanged.
+
+First build and install the Incubator feature branch containing the CV changes
+(`feature/x11plus-cross-validation`) in its own checkout:
+
+```shell
+mvn install -Pyolo -DskipTests
+```
+
+Then build Main from this repository's root:
+
+```shell
+mvn install -pl jdplus-main-desktop/jdplus-main-desktop-bin -am -Px12plus-cross-validation,yolo -DskipTests
+mvn -f jdplus-main-desktop/jdplus-main-desktop-bin/pom.xml nbm:run-platform -Px12plus-cross-validation,yolo
+```
+
+The profile uses Incubator `2.5.3-SNAPSHOT`, installed in the local Maven repository;
+override it with `-Djdplus-incubator.version=...` if necessary. Merely cloning or
+building the upstream Incubator branch does not provide the new CV implementation.
+Main's shared modules resolve to the current Main version, rather than bundling
+the older Main versions used to compile Incubator.
+
+In VS Code, **Terminal > Run Task** provides **JDemetra+: Build with X12+ CV**
+and **JDemetra+: Run with X12+ CV**. These tasks use `~/.local/bin/mvn`; change
+the command to `mvn` for a standard installation.
+
+In the X12+ specification, choose the X11 seasonal filter type and
+`CrossValidation` as the final seasonal filter. This also updates the initial
+filter and exposes the candidate group and selection table (B3 by default).
+The plugin retains Main's CV calculation, including unscored zeros in RMSE.
+It does not change the existing X13 seasonal adjustment implementation.
+After processing, open **Decomposition (X11) > Final filters** in the X12+
+result tree to see the CV selection table, selected filter and candidate RMSEs.
+The score table uses four decimal places, as in Main's X13 view.
+
 ### Structure
 
 JDemetra+ code is **divided into topics** (`toolkit`, `x13`, ...) and is **grouped by lifecycles** (`main`, `experimental`, ...).

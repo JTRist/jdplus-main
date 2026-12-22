@@ -1,0 +1,31 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "JDemetra+: Build with X12+ CV",
+            "type": "shell",
+            "command": "${env:HOME}/.local/bin/mvn",
+            "args": [
+                "install",
+                "-pl", "jdplus-main-desktop/jdplus-main-desktop-bin",
+                "-am",
+                "-Px12plus-cross-validation,yolo",
+                "-DskipTests", "-B", "-ntp"
+            ],
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "JDemetra+: Run with X12+ CV",
+            "type": "shell",
+            "command": "${env:HOME}/.local/bin/mvn",
+            "args": [
+                "-f", "jdplus-main-desktop/jdplus-main-desktop-bin/pom.xml",
+                "nbm:run-platform",
+                "-Px12plus-cross-validation,yolo",
+                "-B", "-ntp"
+            ],
+            "problemMatcher": []
+        }
+    ]
+}

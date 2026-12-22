@@ -308,6 +308,19 @@
     </build>
 
     <profiles>
+        <profile>
+            <id>x12plus-cross-validation</id>
+            <properties>
+                <jdplus-incubator.version>2.5.3-SNAPSHOT</jdplus-incubator.version>
+            </properties>
+            <dependencies>
+                <dependency>
+                    <groupId>eu.europa.ec.joinup.sat</groupId>
+                    <artifactId>jdplus-x12plus-desktop-plugin</artifactId>
+                    <version>${jdplus-incubator.version}</version>
+                </dependency>
+            </dependencies>
+        </profile>
         <!-- UI tests are skipped automatically when headless; disable them explicitly with -DskipUITests -->
         <profile>
             <id>skip-ui-tests</id>
